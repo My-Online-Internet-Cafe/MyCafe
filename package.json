@@ -1,7 +1,7 @@
 {
   "name": "demo-repository",
   "version": "1.0.0",
-  "description": "Landing page for My Online Internet Cafe, Durban, South Africa.",
+  "description": "Landing page for My Online Internet Cafe, practical AI training for South Africans.",
   "main": "index.html",
   "scripts": {
     "start": "npx serve .",
