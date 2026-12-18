@@ -1,16 +1,16 @@
 # My Online Internet Cafe
 
-> Practical AI training for everyday South Africans. Based in Durban, online everywhere.
+> Websites, digital menus, and WhatsApp connections for small businesses. Built by a developer in Durban.
 
-A one-page site for **My Online Internet Cafe**, built with plain HTML and CSS. Dark and gold, mobile-first.
+A responsive one-page website for **My Online Internet Cafe**, built with plain HTML and CSS. The page presents small-business development packages and includes a six-color accent theme selector.
 
-## The offer
+## Packages
 
-| Tier | For | Price |
+| Package | Price | Includes |
 |---|---|---|
-| Open Cafe | Students, job seekers, curious South Africans | Free, or R99/month for the VIP Members Lounge |
-| Barista Special | Freelancers, side-hustlers, professionals, SME owners | R350 to R650 per ticket |
-| Private Booth | Executives, entrepreneurs, teams of 5 to 20 | R1,500 (1-on-1), R6,500 to R15,000 (team workshop) |
+| Starter | R1,200 once-off | Business website, digital menu, WhatsApp connection; changes after launch are R150 each |
+| Best Value | R1,800 once-off + R300/month after the first free month | Website, menu, WhatsApp, one poster, price-editing training, and monthly care |
+| Full Hustler | R2,500 once-off | Everything in Best Value, 3 months of care included, two posters, Facebook cover, and menu item updates for 3 months |
 
 ## Run it
 
@@ -20,23 +20,17 @@ cd demo-repository
 npm start
 ```
 
-Or open `index.html` in your browser.
+Or open `index.html` directly in a browser.
 
 ## What's inside
 
 | File | Purpose |
 |---|---|
-| `index.html` | The landing page |
+| `index.html` | Responsive service landing page and theme selector |
 | `.github/workflows/auto-assign.yml` | Assigns new issues and PRs to `Izzy-10` |
 | `.github/workflows/proof-html.yml` | Checks the HTML on every push |
 | `.github/workflows/pages.yml` | Publishes the site to GitHub Pages |
-| `package.json` | Project info and scripts |
-
-## Contribute
-
-1. Open an issue. It is assigned automatically.
-2. Fork, branch, commit.
-3. Open a pull request. The HTML check runs by itself.
+| `package.json` | Project information and local start command |
 
 ## Author
 

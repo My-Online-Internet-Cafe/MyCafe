@@ -1,114 +1,262 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="blue">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Online Internet Cafe | Learn AI the practical way</title>
-<meta name="description" content="Practical AI training for South Africans. Free WhatsApp tips, live group workshops and 1-on-1 coaching from Durban.">
+<meta name="description" content="Affordable websites, digital menus and WhatsApp setup for small businesses, built by My Online Internet Cafe in Durban.">
+<meta name="theme-color" content="#001489">
+<title>My Online Internet Cafe | Websites for Small Businesses</title>
 <style>
-:root{--ink:#14100a;--panel:#1d1710;--line:#3a2f1c;--gold:#d4a636;--gold-soft:#f0cf7a;--text:#f3ead8;--muted:#b3a88f}
-*{box-sizing:border-box;margin:0}
-body{background:var(--ink);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
-a{color:var(--gold-soft)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-header{padding:18px 0;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:700;color:var(--gold)}
-.hero{padding:72px 0 56px}
-.hero h1{font:800 clamp(2.3rem,7.5vw,4.6rem)/1.04 Georgia,"Times New Roman",serif;color:var(--gold);max-width:14ch}
-.hero p{margin:20px 0 28px;max-width:48ch;color:var(--muted)}
-.btn{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;padding:14px 26px;border-radius:6px;text-decoration:none}
-.btn:hover{background:var(--gold-soft)}
-.btn.ghost{background:none;color:var(--gold-soft);border:1px solid var(--gold)}
-section.block{padding:52px 0}
-section.alt{background:var(--panel)}
-h2{font:700 1.9rem Georgia,serif;margin-bottom:8px}
-.lead{color:var(--muted);margin-bottom:28px;max-width:56ch}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.tier{border:1px solid var(--line);border-radius:8px;padding:24px;background:var(--ink);display:flex;flex-direction:column}
-.tier.core{border-color:var(--gold);border-width:2px}
-.tier h3{font:700 1.4rem Georgia,serif;color:var(--gold)}
-.who{color:var(--muted);font-size:.95rem;margin:4px 0 14px}
-.price{font-size:1.5rem;font-weight:800;margin-bottom:14px}
-.price small{font-size:.9rem;font-weight:400;color:var(--muted)}
-.tier ul{padding-left:20px;margin-bottom:18px}
-.tier li{margin-bottom:8px}
-.tier .btn{margin-top:auto;text-align:center}
-.topics{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:6px}
-.topics div{border-left:3px solid var(--gold);padding-left:14px}
-.topics h4{color:var(--gold-soft);font-size:1.05rem}
-.topics p{color:var(--muted);font-size:.95rem}
-.note{margin-top:24px;color:var(--muted);font-size:.95rem;max-width:62ch}
-footer{padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-@media (prefers-reduced-motion:no-preference){.btn{transition:background .2s}}
+:root {
+  --theme-red: #A8271F;
+  --theme-blue: #001489;
+  --theme-white: #FFFFFF;
+  --theme-green: #007749;
+  --theme-black: #111111;
+  --theme-yellow: #FFB81C;
+  --theme-accent: var(--theme-blue);
+  --theme-accent-ink: var(--theme-white);
+  --surface: #f7f8fb;
+  --line: #dfe3eb;
+  --muted: #555d6c;
+  --shadow: 0 16px 42px rgba(17, 17, 17, .08);
+}
+[data-theme="red"] { --theme-accent: var(--theme-red); --theme-accent-ink: var(--theme-white); }
+[data-theme="blue"] { --theme-accent: var(--theme-blue); --theme-accent-ink: var(--theme-white); }
+[data-theme="white"] { --theme-accent: var(--theme-white); --theme-accent-ink: var(--theme-black); }
+[data-theme="green"] { --theme-accent: var(--theme-green); --theme-accent-ink: var(--theme-white); }
+[data-theme="black"] { --theme-accent: var(--theme-black); --theme-accent-ink: var(--theme-white); }
+[data-theme="yellow"] { --theme-accent: var(--theme-yellow); --theme-accent-ink: var(--theme-black); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--theme-white); color: var(--theme-black); font: 16px/1.6 "Segoe UI", system-ui, sans-serif; }
+a { color: var(--theme-accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--theme-yellow); outline-offset: 3px; }
+.wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+header { border-bottom: 1px solid var(--line); background: var(--theme-white); }
+.header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { color: var(--theme-accent); font-weight: 850; letter-spacing: -.03em; text-decoration: none; }
+.header-side { display: flex; align-items: center; gap: 22px; }
+nav { display: flex; gap: 20px; }
+nav a { color: var(--theme-black); font-size: .94rem; font-weight: 650; text-decoration: none; }
+nav a:hover { color: var(--theme-accent); }
+.theme-picker { display: flex; align-items: center; gap: 7px; }
+.theme-picker-label { color: var(--muted); font-size: .78rem; font-weight: 650; }
+.swatch { width: 20px; height: 20px; padding: 0; border: 2px solid var(--line); border-radius: 50%; cursor: pointer; }
+.swatch[aria-pressed="true"] { outline: 2px solid var(--theme-black); outline-offset: 2px; }
+.swatch[data-theme-choice="red"] { background: var(--theme-red); }
+.swatch[data-theme-choice="blue"] { background: var(--theme-blue); }
+.swatch[data-theme-choice="white"] { background: var(--theme-white); }
+.swatch[data-theme-choice="green"] { background: var(--theme-green); }
+.swatch[data-theme-choice="black"] { background: var(--theme-black); }
+.swatch[data-theme-choice="yellow"] { background: var(--theme-yellow); }
+.hero { padding: 80px 0 74px; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 54px; }
+.eyebrow { color: var(--theme-accent); font-size: .78rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { max-width: 13ch; margin-bottom: 20px; font-size: clamp(2.6rem, 6vw, 4.7rem); line-height: 1.03; letter-spacing: -.055em; }
+.hero-copy { max-width: 55ch; color: var(--muted); font-size: 1.12rem; margin-bottom: 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 20px; border: 2px solid var(--theme-accent); border-radius: 8px; background: var(--theme-accent); color: var(--theme-accent-ink); font-weight: 750; text-decoration: none; }
+.btn:hover { filter: brightness(.92); }
+.btn.ghost { background: transparent; color: var(--theme-accent); }
+.hero-card { position: relative; padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.hero-card h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.hero-card > p { margin-bottom: 20px; color: var(--muted); font-size: .93rem; }
+.deliverable { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+.deliverable-mark { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 12px; background: var(--theme-accent); color: var(--theme-accent-ink); font-weight: 850; }
+.deliverable strong { display: block; }
+.deliverable span:last-child { color: var(--muted); font-size: .88rem; }
+.color-bar { display: flex; height: 8px; margin-top: 22px; overflow: hidden; border-radius: 5px; }
+.color-bar span { flex: 1; }
+.color-bar span:nth-child(1) { background: var(--theme-red); }
+.color-bar span:nth-child(2) { background: var(--theme-blue); }
+.color-bar span:nth-child(3) { background: var(--theme-white); border: 1px solid var(--line); }
+.color-bar span:nth-child(4) { background: var(--theme-green); }
+.color-bar span:nth-child(5) { background: var(--theme-black); }
+.color-bar span:nth-child(6) { background: var(--theme-yellow); }
+section.block { padding: 70px 0; }
+section.alt { background: var(--surface); }
+.section-heading { max-width: 690px; margin-bottom: 32px; }
+.section-heading h2 { margin-bottom: 8px; font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -.035em; }
+.section-heading p { color: var(--muted); margin-bottom: 0; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 18px; }
+.tier { position: relative; display: flex; flex-direction: column; padding: 26px; border: 1px solid var(--line); border-radius: 14px; background: var(--theme-white); }
+.tier.core { border: 2px solid var(--theme-accent); box-shadow: var(--shadow); }
+.badge { position: absolute; top: -13px; right: 18px; padding: 3px 11px; border-radius: 20px; background: var(--theme-accent); color: var(--theme-accent-ink); font-size: .73rem; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; }
+.tier h3 { margin-bottom: 3px; color: var(--theme-accent); font-size: 1.35rem; }
+.tier .audience { min-height: 48px; margin-bottom: 16px; color: var(--muted); font-size: .9rem; }
+.price { margin-bottom: 18px; font-size: 1.65rem; font-weight: 850; letter-spacing: -.035em; line-height: 1.25; }
+.price small { display: block; margin-top: 5px; color: var(--muted); font-size: .86rem; font-weight: 500; letter-spacing: 0; }
+.tier ul { padding-left: 20px; margin: 0 0 24px; }
+.tier li { padding-left: 2px; margin: 0 0 9px; }
+.tier .btn { width: 100%; margin-top: auto; }
+.included { color: var(--theme-accent); font-weight: 750; }
+.process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.process-step { border-top: 3px solid var(--theme-accent); padding-top: 16px; }
+.process-step b { color: var(--theme-accent); font-size: .8rem; letter-spacing: .1em; }
+.process-step h3 { margin: 6px 0; font-size: 1.15rem; }
+.process-step p { margin-bottom: 0; color: var(--muted); font-size: .94rem; }
+.contact { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 34px; border-radius: 16px; background: var(--theme-accent); color: var(--theme-accent-ink); }
+.contact h2 { margin-bottom: 6px; font-size: 1.8rem; }
+.contact p { margin-bottom: 0; opacity: .9; }
+.contact .btn { flex: 0 0 auto; border-color: var(--theme-accent-ink); background: var(--theme-accent-ink); color: var(--theme-accent); }
+footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.footer-inner { display: flex; justify-content: space-between; gap: 18px; }
+@media (max-width: 850px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero { padding: 60px 0; }
+  .grid { grid-template-columns: 1fr; }
+  .tier .audience { min-height: 0; }
+}
+@media (max-width: 620px) {
+  .wrap { width: min(100% - 28px, 1120px); }
+  .header-inner { align-items: flex-start; flex-direction: column; padding: 16px 0; gap: 14px; }
+  .header-side { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  nav { gap: 14px; }
+  nav a { font-size: .86rem; }
+  .theme-picker-label { display: none; }
+  .hero { padding: 48px 0; }
+  .hero-card { padding: 22px; }
+  section.block { padding: 52px 0; }
+  .process-grid { grid-template-columns: 1fr; gap: 24px; }
+  .contact, .footer-inner { align-items: flex-start; flex-direction: column; }
+  .contact { padding: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<header><div class="wrap"><span class="brand">My Online Internet Cafe</span><a href="#join">Join now</a></div></header>
-<main>
-<section class="hero"><div class="wrap">
-<h1>Learn AI the practical way.</h1>
-<p>Write the CV, draft the proposal, finish the study notes. Real problems, solved live with AI, for everyday South Africans. Based in Durban, online across the country.</p>
-<a class="btn" href="#join">Join the free WhatsApp community</a>
-<a class="btn ghost" href="#offers">See what we offer</a>
-</div></section>
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#home">My Online Internet Cafe</a>
+    <div class="header-side">
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="theme-picker" role="group" aria-label="Choose an accent color">
+        <span class="theme-picker-label">Theme</span>
+        <button class="swatch" type="button" data-theme-choice="red" aria-label="Red theme" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme-choice="blue" aria-label="Blue theme" aria-pressed="true"></button>
+        <button class="swatch" type="button" data-theme-choice="white" aria-label="White theme" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme-choice="green" aria-label="Green theme" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme-choice="black" aria-label="Black theme" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme-choice="yellow" aria-label="Yellow theme" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Websites and digital tools for small businesses</p>
+        <h1>Make it easier for customers to find and choose you.</h1>
+        <p class="hero-copy">I build simple, mobile-friendly business websites and digital menus, then connect them to WhatsApp so customers can get in touch with ease. Personal service from a developer in Durban.</p>
+        <div class="actions">
+          <a class="btn" href="#packages">See packages</a>
+          <a class="btn ghost" href="https://wa.me/qr/FZLHEACFAODGC1">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="What you get">
+        <h2>A practical online home for your business</h2>
+        <p>Clear information, a menu customers can browse, and a direct way to contact you.</p>
+        <div class="deliverable"><span class="deliverable-mark">01</span><span><strong>Business website</strong><span>Made to work on phones and computers</span></span></div>
+        <div class="deliverable"><span class="deliverable-mark">02</span><span><strong>Digital menu</strong><span>Show your products, services, and prices</span></span></div>
+        <div class="deliverable"><span class="deliverable-mark">03</span><span><strong>WhatsApp connection</strong><span>Make it simple for customers to contact you</span></span></div>
+        <div class="color-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </aside>
+    </div>
+  </section>
 
-<section class="block alt" id="offers"><div class="wrap">
-<h2>Pick your table</h2>
-<p class="lead">Start free, join a workshop, or book one-on-one time. Every option is built around your real work.</p>
-<div class="grid">
+  <section class="block alt" id="services">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">What I do</p>
+        <h2>Useful digital services, without the tech overwhelm.</h2>
+        <p>Get a polished starting point, learn how to manage it, or let me take care of updates for you.</p>
+      </div>
+      <div class="process-grid">
+        <article class="process-step"><b>01 / BUILD</b><h3>Your website and menu</h3><p>A straightforward online place for customers to learn about your business and browse what you offer.</p></article>
+        <article class="process-step"><b>02 / CONNECT</b><h3>WhatsApp and social visuals</h3><p>Connect customers to WhatsApp and get posters ready to share on your social pages.</p></article>
+        <article class="process-step"><b>03 / SUPPORT</b><h3>Training and ongoing care</h3><p>Learn to change prices yourself or choose monthly help with menu updates, photos, and fixes.</p></article>
+      </div>
+    </div>
+  </section>
 
-<article class="tier">
-<h3>Open Cafe</h3>
-<p class="who">Students, job seekers and curious South Africans</p>
-<p class="price">Free <small>or R99/month for the VIP Members Lounge</small></p>
-<ul>
-<li>Weekly bite-sized AI tips on WhatsApp</li>
-<li>Free prompt templates</li>
-<li>One 60-minute live session a month. Bring a real problem and watch it solved with AI.</li>
-</ul>
-<a class="btn" id="join" href="https://wa.me/qr/FZLHEACFAODGC1">Join on WhatsApp</a>
-</article>
+  <section class="block" id="packages">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Straightforward pricing</p>
+        <h2>Choose the support that fits your business.</h2>
+        <p>Every package includes a business website, digital menu, and WhatsApp connection.</p>
+      </div>
+      <div class="grid">
+        <article class="tier">
+          <h3>Starter</h3>
+          <p class="audience">A simple professional starting point</p>
+          <p class="price">R1,200 <small>once-off</small></p>
+          <ul>
+            <li>Business website and digital menu</li>
+            <li>WhatsApp connection</li>
+            <li>No monthly care plan</li>
+            <li>Changes after launch: R150 each</li>
+          </ul>
+          <a class="btn ghost" href="https://wa.me/qr/FZLHEACFAODGC1">Ask about Starter</a>
+        </article>
 
-<article class="tier core">
-<h3>Barista Special</h3>
-<p class="who">Freelancers, side-hustlers, professionals and small business owners</p>
-<p class="price">R350 to R650 <small>per ticket</small></p>
-<ul>
-<li>2-hour live online workshop, 15 to 25 people so everyone gets help</li>
-<li>Session replay</li>
-<li>Copy-and-paste Prompt Playbook PDF</li>
-</ul>
-<a class="btn" href="https://wa.me/qr/FZLHEACFAODGC1">Book a seat</a>
-</article>
+        <article class="tier core">
+          <span class="badge">Recommended</span>
+          <h3>Best Value</h3>
+          <p class="audience">For owners who want to manage prices and get support</p>
+          <p class="price">R1,800 <small>once-off + R300/month after the first free month</small></p>
+          <ul>
+            <li>Business website, digital menu, and WhatsApp</li>
+            <li>One poster for WhatsApp Status and Facebook</li>
+            <li>Training to change your prices</li>
+            <li><span class="included">First month of care FREE</span>, then updates, photos, and fixes for R300/month</li>
+          </ul>
+          <a class="btn" href="https://wa.me/qr/FZLHEACFAODGC1">Choose Best Value</a>
+        </article>
 
-<article class="tier">
-<h3>Private Booth</h3>
-<p class="who">Executives, busy entrepreneurs and teams of 5 to 20</p>
-<p class="price">From R1,500 <small>1-on-1, 90 minutes</small></p>
-<ul>
-<li>Team workshop, half day: R6,500 to R15,000, online or in person around Durban and uMhlanga</li>
-<li>A workflow session built around your exact job or industry</li>
-<li>Custom AI prompt library for your business</li>
-<li>14 days of WhatsApp support while you put it to work</li>
-</ul>
-<a class="btn" href="https://wa.me/qr/FZLHEACFAODGC1">Book a session</a>
-</article>
+        <article class="tier">
+          <h3>Full Hustler</h3>
+          <p class="audience">More launch-ready visuals and hands-on menu help</p>
+          <p class="price">R2,500 <small>once-off, including 3 months of care FREE</small></p>
+          <ul>
+            <li>Everything in Best Value</li>
+            <li>Three months of care included — save R900</li>
+            <li>Two posters and a Facebook cover</li>
+            <li>New menu items added for you for 3 months</li>
+            <li>Ongoing care after the included period: R300/month, if needed</li>
+          </ul>
+          <a class="btn ghost" href="https://wa.me/qr/FZLHEACFAODGC1">Ask about Full Hustler</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-</div></div></section>
-
-<section class="block"><div class="wrap">
-<h2>This month's workshops</h2>
-<p class="lead">Three topics rotate each month. Pick the one that matches your week.</p>
-<div class="topics">
-<div><h4>A. Career and hustle</h4><p>Land the job and win clients with AI: CV tailoring, interview prep, LinkedIn and freelance proposals.</p></div>
-<div><h4>B. SME owners</h4><p>Your 24/7 digital assistant: marketing, social media, invoices and customer replies with ChatGPT, Claude, Gemini and free tools.</p></div>
-<div><h4>C. Productivity</h4><p>Save 5 hours a week: automate emails, summarise long documents and organise daily admin.</p></div>
-</div>
-<p class="note">Low on data? Workshops stay under two hours, playbooks are compressed PDFs, and every session gets an audio and text recap in the WhatsApp group. Pay by EFT, SnapScan or card.</p>
-</div></section>
+  <section class="block alt" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div><h2>Have a business idea in mind?</h2><p>Tell me what you need and we can find the right package for you.</p></div>
+        <a class="btn" href="https://wa.me/qr/FZLHEACFAODGC1">Start a WhatsApp chat</a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap">Built by Sizwe Sicelimilo Sibiya, Durban | <a href="https://github.com/Izzy-10">Izzy-10</a></div></footer>
+<footer><div class="wrap footer-inner"><span>Built by Sizwe Sicelimilo Sibiya, Durban</span><a href="https://github.com/Izzy-10">GitHub: Izzy-10</a></div></footer>
+<script>
+document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.documentElement.dataset.theme = button.dataset.themeChoice;
+    document.querySelectorAll("[data-theme-choice]").forEach((swatch) => {
+      swatch.setAttribute("aria-pressed", String(swatch === button));
+    });
+  });
+});
+</script>
 </body>
 </html>
