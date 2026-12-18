@@ -12,8 +12,5 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/My-Online-Internet-Cafe/demo-repository.git"
-  },
-  "dependencies": {
-    "ai": "^7.1.14"
   }
 }
