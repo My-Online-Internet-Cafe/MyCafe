@@ -33,6 +33,7 @@ Or open `index.html` directly in a browser.
 |---|---|
 | `index.html` | Responsive service landing page and theme selector |
 | `contact.html` | Contact details and email-draft enquiry form |
+| `support.html` | Separate support options and Sibiya AI collaboration |
 | `site.css` | Shared responsive navigation styling |
 | `.github/workflows/auto-assign.yml` | Assigns new issues and PRs to `Izzy-10` |
 | `.github/workflows/proof-html.yml` | Checks the HTML on every push |

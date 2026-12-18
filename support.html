@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Website, menu, WhatsApp, pricing and Sibiya AI support from My Online Internet Cafe.">
+<meta name="theme-color" content="#001489">
+<title>Support | My Online Internet Cafe</title>
+<style>
+:root {
+  --theme-red:#A8271F; --theme-blue:#001489; --theme-white:#FFFFFF; --theme-green:#007749;
+  --theme-black:#111111; --theme-yellow:#FFB81C; --theme-accent:var(--theme-blue);
+  --theme-accent-ink:#FFFFFF; --theme-accent-text:var(--theme-blue); --theme-accent-border:var(--theme-blue);
+  --surface:#f7f8fb; --line:#dfe3eb; --muted:#555d6c; --shadow:0 16px 42px rgba(17,17,17,.08);
+}
+[data-theme="red"]{--theme-accent:var(--theme-red);--theme-accent-ink:#FFFFFF;--theme-accent-text:var(--theme-red);--theme-accent-border:var(--theme-red)}
+[data-theme="blue"]{--theme-accent:var(--theme-blue);--theme-accent-ink:#FFFFFF;--theme-accent-text:var(--theme-blue);--theme-accent-border:var(--theme-blue)}
+[data-theme="white"]{--theme-accent:var(--theme-white);--theme-accent-ink:#111111;--theme-accent-text:var(--theme-black);--theme-accent-border:var(--theme-black)}
+[data-theme="green"]{--theme-accent:var(--theme-green);--theme-accent-ink:#FFFFFF;--theme-accent-text:var(--theme-green);--theme-accent-border:var(--theme-green)}
+[data-theme="black"]{--theme-accent:var(--theme-black);--theme-accent-ink:#FFFFFF;--theme-accent-text:var(--theme-black);--theme-accent-border:var(--theme-black)}
+[data-theme="yellow"]{--theme-accent:var(--theme-yellow);--theme-accent-ink:#111111;--theme-accent-text:var(--theme-black);--theme-accent-border:var(--theme-black)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--theme-white);color:var(--theme-black);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+a{color:var(--theme-accent-text)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--theme-yellow);outline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+header{border-bottom:1px solid var(--line);background:var(--theme-white)}
+.header-inner{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.brand{color:var(--theme-accent-text);font-size:1.12rem;font-weight:850;letter-spacing:-.03em;text-decoration:none}
+.header-side{display:flex;align-items:center;gap:18px}
+nav{display:flex;gap:20px}
+nav a{color:var(--theme-black);font-size:.94rem;font-weight:650;text-decoration:none}
+nav a:hover{color:var(--theme-accent-text)}
+.menu-toggle{display:none;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--theme-accent-border);border-radius:12px;background:var(--theme-white);color:var(--theme-accent-text);font:inherit;font-weight:750;cursor:pointer}
+.menu-toggle-icon{display:grid;gap:4px}
+.menu-toggle-icon span{width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s}
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:first-child{transform:translateY(6px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:last-child{transform:translateY(-6px) rotate(-45deg)}
+.main-nav{align-items:center;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.main-nav a{padding:9px 13px;border-radius:999px;color:var(--theme-black);font-size:.9rem;font-weight:700;white-space:nowrap}
+.main-nav a:hover{background:var(--theme-white);color:var(--theme-accent-text)}
+.main-nav .nav-support{padding-right:17px;padding-left:17px;background:var(--theme-accent);color:var(--theme-accent-ink)}
+.main-nav .nav-support:hover{filter:brightness(.92);background:var(--theme-accent);color:var(--theme-accent-ink)}
+.support-hero{padding:72px 0 50px;background:var(--surface)}
+.eyebrow{margin:0 0 10px;color:var(--theme-accent-text);font-size:.78rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{max-width:12ch;margin-bottom:16px;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.03;letter-spacing:-.05em}
+.hero-copy{max-width:58ch;margin-bottom:0;color:var(--muted);font-size:1.08rem}
+.support-section{padding:64px 0}
+.support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.support-card{padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--theme-white);box-shadow:0 10px 30px rgba(17,17,17,.04)}
+.support-card h2{margin:0 0 8px;color:var(--theme-accent-text);font-size:1.2rem}
+.support-card p{color:var(--muted);font-size:.94rem}
+.support-card ul{margin:0;padding-left:18px}
+.support-card li{margin:0 0 8px}
+.partner-card{margin-top:18px;padding:28px;border:1px solid var(--theme-accent-border);border-radius:16px;background:var(--theme-accent);color:var(--theme-accent-ink)}
+.partner-card h2{margin-bottom:8px}
+.partner-card p{max-width:70ch;margin-bottom:18px}
+.btn{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:12px 20px;border:2px solid var(--theme-accent-ink);border-radius:8px;background:var(--theme-accent-ink);color:var(--theme-accent);font-weight:750;text-decoration:none}
+.partner-card .btn{color:var(--theme-accent-text)}
+.cta{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px;border:1px solid var(--line);border-radius:14px}
+.cta h2{margin-bottom:4px}
+.cta p{margin:0;color:var(--muted)}
+footer{padding:24px 0;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.88rem}
+.footer-inner{display:flex;justify-content:space-between;gap:16px}
+.footer-inner p{margin:0}
+.footer-links{display:flex;gap:16px}
+.footer-links a{color:var(--muted)}
+@media(max-width:850px){
+  .header-inner{justify-content:space-between}
+  .menu-toggle{display:inline-flex}
+  .header-side{display:none;width:100%;align-items:stretch;flex-direction:column;padding:6px 0 14px}
+  .header-side.is-open{display:flex}
+  .main-nav{align-items:stretch;flex-direction:column;border-radius:16px}
+  .main-nav a{padding:11px 14px;border-radius:10px}
+  .support-grid{grid-template-columns:1fr}
+  .cta{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:620px){
+  .wrap{width:min(100% - 28px,1120px)}
+  .support-hero{padding:52px 0 40px}
+  .support-section{padding:52px 0}
+  .footer-inner{align-items:flex-start;flex-direction:column}
+  .footer-links{flex-wrap:wrap}
+  .theme-picker-label{display:none}
+}
+@media(prefers-reduced-motion:reduce){.menu-toggle-icon span{transition:none}}
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">My Online Internet Cafe</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="header-panel">
+      <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="menu-toggle-label">Menu</span>
+    </button>
+    <div class="header-side" id="header-panel">
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#packages">Packages</a>
+        <a class="nav-support" href="support.html" aria-current="page">Support</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="theme-picker" role="group" aria-label="Choose an accent color">
+        <span class="theme-picker-label">Theme</span>
+        <button class="swatch" type="button" data-theme-choice="red" aria-label="Red theme"></button>
+        <button class="swatch" type="button" data-theme-choice="blue" aria-label="Blue theme"></button>
+        <button class="swatch" type="button" data-theme-choice="white" aria-label="White theme"></button>
+        <button class="swatch" type="button" data-theme-choice="green" aria-label="Green theme"></button>
+        <button class="swatch" type="button" data-theme-choice="black" aria-label="Black theme"></button>
+        <button class="swatch" type="button" data-theme-choice="yellow" aria-label="Yellow theme"></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="support-hero">
+    <div class="wrap">
+      <p class="eyebrow">Customer support</p>
+      <h1>Help for every stage of your digital presence.</h1>
+      <p class="hero-copy">Choose the right support option for website updates, price changes, WhatsApp setup, technical fixes, or AI collaboration.</p>
+    </div>
+  </section>
+  <section class="support-section">
+    <div class="wrap">
+      <div class="support-grid">
+        <article class="support-card">
+          <h2>Starter support</h2>
+          <p>Designed for a one-off launch with no monthly care plan.</p>
+          <ul>
+            <li>One-off updates: R150 each</li>
+            <li>Send exact text, price, photo, or link changes</li>
+            <li>Confirmation and turnaround before work begins</li>
+          </ul>
+        </article>
+        <article class="support-card">
+          <h2>Best Value care</h2>
+          <p>Ongoing help after the first month is completed.</p>
+          <ul>
+            <li>R300/month for updates and fixes</li>
+            <li>Price, photo, and menu maintenance</li>
+            <li>Training for changing prices yourself</li>
+          </ul>
+        </article>
+        <article class="support-card">
+          <h2>Full Hustler care</h2>
+          <p>Three months of included hands-on care and digital support.</p>
+          <ul>
+            <li>New menu items added for three months</li>
+            <li>Posters and Facebook cover support</li>
+            <li>Technical fixes within the agreed care scope</li>
+          </ul>
+        </article>
+      </div>
+      <article class="partner-card">
+        <h2>AI and digital collaboration with Sibiya AI</h2>
+        <p>Need practical AI tools, automation ideas, better prompts, or help applying AI to your business? Work with My Cafe and Sibiya AI to explore a useful digital solution.</p>
+        <a class="btn" href="https://sibiya-ai.vercel.app" target="_blank" rel="noopener noreferrer">Explore Sibiya AI</a>
+      </article>
+      <div class="cta">
+        <div>
+          <h2>Send a support request</h2>
+          <p>Include your name, package, page or feature, and the exact change you need.</p>
+        </div>
+        <a class="btn" href="contact.html" style="border-color:var(--theme-accent-border);background:var(--theme-accent);color:var(--theme-accent-ink)">Open contact form</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 MY ONLINE INTERNET CAFE (PTY) LTD. Registration: 2024/786604/07</p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html#privacy">Privacy</a>
+      <a href="index.html#terms">Terms</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>
+document.querySelectorAll("[data-theme-choice]").forEach((button)=>{
+  button.addEventListener("click",()=>{
+    document.documentElement.dataset.theme=button.dataset.themeChoice;
+    localStorage.setItem("mycafe-theme",button.dataset.themeChoice);
+    document.querySelectorAll("[data-theme-choice]").forEach((swatch)=>{
+      swatch.setAttribute("aria-pressed",String(swatch===button));
+    });
+  });
+});
+const savedTheme=localStorage.getItem("mycafe-theme");
+if(savedTheme){
+  document.documentElement.dataset.theme=savedTheme;
+  document.querySelectorAll("[data-theme-choice]").forEach((swatch)=>{
+    swatch.setAttribute("aria-pressed",String(swatch.dataset.themeChoice===savedTheme));
+  });
+}
+const menuToggle=document.querySelector(".menu-toggle");
+const headerPanel=document.querySelector("#header-panel");
+menuToggle.addEventListener("click",()=>{
+  const isExpanded=menuToggle.getAttribute("aria-expanded")==="true";
+  menuToggle.setAttribute("aria-expanded",String(!isExpanded));
+  headerPanel.classList.toggle("is-open",!isExpanded);
+});
+</script>
+</body>
+</html>

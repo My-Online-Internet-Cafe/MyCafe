@@ -97,6 +97,7 @@ footer { padding: 24px 0; border-top: 1px solid var(--line); background: var(--s
 }
 @media (prefers-reduced-motion: reduce) { .menu-toggle-icon span { transition: none; } }
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header>
@@ -111,9 +112,18 @@ footer { padding: 24px 0; border-top: 1px solid var(--line); background: var(--s
         <a href="index.html">Home</a>
         <a href="index.html#services">Services</a>
         <a href="index.html#packages">Packages</a>
-        <a href="index.html#support">Support</a>
+        <a href="support.html">Support</a>
         <a class="nav-contact" href="contact.html" aria-current="page">Contact</a>
       </nav>
+      <div class="theme-picker" role="group" aria-label="Choose an accent color">
+        <span class="theme-picker-label">Theme</span>
+        <button class="swatch" type="button" data-theme-choice="red" aria-label="Red theme"></button>
+        <button class="swatch" type="button" data-theme-choice="blue" aria-label="Blue theme"></button>
+        <button class="swatch" type="button" data-theme-choice="white" aria-label="White theme"></button>
+        <button class="swatch" type="button" data-theme-choice="green" aria-label="Green theme"></button>
+        <button class="swatch" type="button" data-theme-choice="black" aria-label="Black theme"></button>
+        <button class="swatch" type="button" data-theme-choice="yellow" aria-label="Yellow theme"></button>
+      </div>
     </div>
   </div>
 </header>
@@ -172,11 +182,28 @@ footer { padding: 24px 0; border-top: 1px solid var(--line); background: var(--s
     <nav class="footer-links" aria-label="Footer navigation">
       <a href="index.html#privacy">Privacy</a>
       <a href="index.html#terms">Terms</a>
+      <a href="support.html">Support</a>
       <a href="mailto:Ssibiya026m@ai.wethinkcode.co.za">Email</a>
     </nav>
   </div>
 </footer>
 <script>
+document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.documentElement.dataset.theme = button.dataset.themeChoice;
+    localStorage.setItem("mycafe-theme", button.dataset.themeChoice);
+    document.querySelectorAll("[data-theme-choice]").forEach((swatch) => {
+      swatch.setAttribute("aria-pressed", String(swatch === button));
+    });
+  });
+});
+const savedTheme = localStorage.getItem("mycafe-theme");
+if (savedTheme) {
+  document.documentElement.dataset.theme = savedTheme;
+  document.querySelectorAll("[data-theme-choice]").forEach((swatch) => {
+    swatch.setAttribute("aria-pressed", String(swatch.dataset.themeChoice === savedTheme));
+  });
+}
 const menuToggle = document.querySelector(".menu-toggle");
 const headerPanel = document.querySelector("#header-panel");
 menuToggle.addEventListener("click", () => {

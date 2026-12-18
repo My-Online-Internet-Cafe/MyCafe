@@ -171,7 +171,7 @@ footer { padding: 50px 0 28px; border-top: 1px solid var(--line); background: va
         <a href="index.html">Home</a>
         <a href="#services">Services</a>
         <a href="#packages">Packages</a>
-        <a href="#support">Support</a>
+        <a href="support.html">Support</a>
         <a class="nav-contact" href="contact.html">Contact</a>
       </nav>
       <div class="theme-picker" role="group" aria-label="Choose an accent color">
@@ -280,26 +280,6 @@ footer { padding: 50px 0 28px; border-top: 1px solid var(--line); background: va
     </div>
   </section>
 
-  <section class="block" id="support">
-    <div class="wrap">
-      <div class="section-heading">
-        <p class="eyebrow">Support</p>
-        <h2>Questions before or after your website goes live.</h2>
-        <p>Support depends on your selected package. Start with WhatsApp for the quickest response.</p>
-      </div>
-      <div class="support-grid">
-        <article class="support-card">
-          <h3>General support</h3>
-          <p>Ask about packages, project timelines, payments, WhatsApp setup, hosting, or an existing website update.</p>
-        </article>
-        <article class="support-card">
-          <h3>Update requests</h3>
-          <p>Starter clients pay R150 per change. Best Value and Full Hustler care clients should send the exact change and new details on WhatsApp.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section class="block alt" id="get-in-touch">
     <div class="wrap">
       <div class="contact">
@@ -344,7 +324,7 @@ footer { padding: 50px 0 28px; border-top: 1px solid var(--line); background: va
         <nav class="footer-links" aria-label="Footer pages">
           <a href="#services">Services</a>
           <a href="#packages">Packages</a>
-          <a href="#support">Support</a>
+          <a href="support.html">Support</a>
           <a href="contact.html">Contact</a>
         </nav>
       </div>
@@ -363,7 +343,7 @@ footer { padding: 50px 0 28px; border-top: 1px solid var(--line); background: va
       <nav class="footer-legal" aria-label="Legal links">
         <a href="#privacy">Privacy</a>
         <a href="#terms">Terms</a>
-        <a href="#support">Support</a>
+        <a href="support.html">Support</a>
       </nav>
     </div>
   </div>
@@ -372,11 +352,19 @@ footer { padding: 50px 0 28px; border-top: 1px solid var(--line); background: va
 document.querySelectorAll("[data-theme-choice]").forEach((button) => {
   button.addEventListener("click", () => {
     document.documentElement.dataset.theme = button.dataset.themeChoice;
+    localStorage.setItem("mycafe-theme", button.dataset.themeChoice);
     document.querySelectorAll("[data-theme-choice]").forEach((swatch) => {
       swatch.setAttribute("aria-pressed", String(swatch === button));
     });
   });
 });
+const savedTheme = localStorage.getItem("mycafe-theme");
+if (savedTheme) {
+  document.documentElement.dataset.theme = savedTheme;
+  document.querySelectorAll("[data-theme-choice]").forEach((swatch) => {
+    swatch.setAttribute("aria-pressed", String(swatch.dataset.themeChoice === savedTheme));
+  });
+}
 const menuToggle = document.querySelector(".menu-toggle");
 const headerPanel = document.querySelector("#header-panel");
 menuToggle.addEventListener("click", () => {
