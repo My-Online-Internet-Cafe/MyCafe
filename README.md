@@ -5,6 +5,10 @@
 A responsive one-page website for **My Online Internet Cafe**, built with plain HTML and CSS. The page presents small-business development packages and includes a six-color accent theme selector.
 The website also highlights the collaboration with [Sibiya AI](https://sibiya-ai.vercel.app).
 
+## Contact
+
+The separate `contact.html` page includes an enquiry form that prepares an email to `Ssibiya026m@ai.wethinkcode.co.za` in the visitor's default mail app. The visitor reviews and sends the email; the form does not submit data to a server.
+
 ## Packages
 
 | Package | Price | Includes |
@@ -28,6 +32,8 @@ Or open `index.html` directly in a browser.
 | File | Purpose |
 |---|---|
 | `index.html` | Responsive service landing page and theme selector |
+| `contact.html` | Contact details and email-draft enquiry form |
+| `site.css` | Shared responsive navigation styling |
 | `.github/workflows/auto-assign.yml` | Assigns new issues and PRs to `Izzy-10` |
 | `.github/workflows/proof-html.yml` | Checks the HTML on every push |
 | `.github/workflows/pages.yml` | Publishes the site to GitHub Pages |

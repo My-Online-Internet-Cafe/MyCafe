@@ -1,0 +1,114 @@
+.header-inner {
+  min-height: 84px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 1.12rem;
+}
+.header-side {
+  gap: 18px;
+}
+.main-nav {
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.main-nav a {
+  padding: 9px 13px;
+  border-radius: 999px;
+  color: var(--theme-black);
+  font-size: .9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.main-nav a:hover {
+  background: var(--theme-white);
+  color: var(--theme-accent-text);
+}
+.main-nav .nav-contact {
+  padding-right: 17px;
+  padding-left: 17px;
+  background: var(--theme-accent);
+  color: var(--theme-accent-ink);
+}
+.main-nav .nav-contact:hover {
+  filter: brightness(.92);
+  background: var(--theme-accent);
+  color: var(--theme-accent-ink);
+}
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--theme-accent-border);
+  border-radius: 12px;
+  background: var(--theme-white);
+  color: var(--theme-accent-text);
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.menu-toggle-icon {
+  display: grid;
+  gap: 4px;
+}
+.menu-toggle-icon span {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .2s ease;
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:first-child {
+  transform: translateY(6px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:last-child {
+  transform: translateY(-6px) rotate(-45deg);
+}
+@media (max-width: 850px) {
+  .header-inner {
+    justify-content: space-between;
+  }
+  .menu-toggle {
+    display: inline-flex;
+  }
+  .header-side {
+    display: none;
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+    padding: 6px 0 14px;
+  }
+  .header-side.is-open {
+    display: flex;
+  }
+  .main-nav {
+    align-items: stretch;
+    flex-direction: column;
+    border-radius: 16px;
+  }
+  .main-nav a {
+    padding: 11px 14px;
+    border-radius: 10px;
+  }
+  .theme-picker {
+    justify-content: flex-end;
+    padding: 8px 4px;
+  }
+  .theme-picker-label {
+    display: inline;
+    margin-right: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle-icon span {
+    transition: none;
+  }
+}
