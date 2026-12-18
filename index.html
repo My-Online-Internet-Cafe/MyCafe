@@ -149,6 +149,33 @@ footer { padding: 50px 0 28px; border-top: 1px solid var(--line); background: va
   .contact, .footer-inner { align-items: flex-start; flex-direction: column; }
   .contact { padding: 26px; }
 }
+.sibiya-launch { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 20px; border: 2px solid var(--theme-accent-border); border-radius: 30px; background: var(--theme-accent); color: var(--theme-accent-ink); font: inherit; font-weight: 750; cursor: pointer; box-shadow: var(--shadow); }
+.sibiya-launch:hover { filter: brightness(.92); }
+.sibiya-panel { position: fixed; right: 20px; bottom: 84px; z-index: 50; display: none; flex-direction: column; width: min(400px, calc(100% - 28px)); height: min(560px, calc(100dvh - 110px)); border: 1px solid var(--line); border-radius: 16px; background: var(--theme-white); box-shadow: 0 20px 56px rgba(17, 17, 17, .22); overflow: hidden; }
+.sibiya-panel.open { display: flex; }
+.sibiya-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 3px solid var(--theme-yellow); background: var(--theme-accent); color: var(--theme-accent-ink); }
+.sibiya-head strong { display: block; line-height: 1.2; }
+.sibiya-head span { font-size: .8rem; opacity: .9; }
+.sibiya-close { width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.sibiya-modes { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.sibiya-mode { flex: 1; min-height: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--theme-white); color: var(--theme-black); font: inherit; font-size: .88rem; font-weight: 650; cursor: pointer; }
+.sibiya-mode[aria-pressed="true"] { border-color: var(--theme-accent-border); background: var(--theme-accent); color: var(--theme-accent-ink); }
+.sibiya-log { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 14px; overflow-y: auto; }
+.sibiya-msg { max-width: 88%; padding: 10px 13px; border-radius: 12px; font-size: .94rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sibiya-msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); }
+.sibiya-msg.user { align-self: flex-end; background: var(--theme-accent); color: var(--theme-accent-ink); }
+.sibiya-msg.error { align-self: flex-start; border: 1px solid var(--theme-red); color: var(--theme-red); background: var(--theme-white); }
+.sibiya-suggest { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+.sibiya-chip { min-height: 34px; padding: 4px 12px; border: 1px solid var(--theme-accent-border); border-radius: 20px; background: var(--theme-white); color: var(--theme-accent-text); font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; }
+.sibiya-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+.sibiya-form input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.sibiya-form button { min-height: 44px; padding: 8px 16px; border: 2px solid var(--theme-accent-border); border-radius: 8px; background: var(--theme-accent); color: var(--theme-accent-ink); font: inherit; font-weight: 750; cursor: pointer; }
+.sibiya-form button:disabled { opacity: .6; cursor: wait; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 620px) {
+  .sibiya-launch { right: 14px; bottom: 14px; }
+  .sibiya-panel { right: 14px; bottom: 78px; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -352,7 +379,125 @@ footer { padding: 50px 0 28px; border-top: 1px solid var(--line); background: va
     </div>
   </div>
 </footer>
+<button class="sibiya-launch" type="button" id="sibiya-launch" aria-expanded="false" aria-controls="sibiya-panel">Ask Sibiya AI</button>
+<section class="sibiya-panel" id="sibiya-panel" role="dialog" aria-labelledby="sibiya-title">
+  <div class="sibiya-head">
+    <div><strong id="sibiya-title">Sibiya AI</strong><span>Your My Cafe PA</span></div>
+    <button class="sibiya-close" type="button" id="sibiya-close" aria-label="Close Sibiya AI">&times;</button>
+  </div>
+  <div class="sibiya-modes" role="group" aria-label="Who are you?">
+    <button class="sibiya-mode" type="button" data-mode="customer" aria-pressed="true">I&apos;m a customer</button>
+    <button class="sibiya-mode" type="button" data-mode="staff" aria-pressed="false">Staff / owner</button>
+  </div>
+  <div class="sibiya-log" id="sibiya-log" role="log" aria-live="polite"></div>
+  <div class="sibiya-suggest" id="sibiya-suggest"></div>
+  <form class="sibiya-form" id="sibiya-form">
+    <label class="sr-only" for="sibiya-input">Message Sibiya AI</label>
+    <input id="sibiya-input" type="text" maxlength="1500" autocomplete="off" placeholder="Type your message">
+    <button type="submit" id="sibiya-send">Send</button>
+  </form>
+</section>
 <script>
+const SIBIYA = {
+  customer: {
+    greeting: "Hi, I'm Sibiya AI, the My Cafe PA. Ask me about our services, packages, prices, or how to get started.",
+    chips: ["Which package suits me?", "What does Best Value include?", "How do I get started?"],
+  },
+  staff: {
+    greeting: "Hi, I'm Sibiya AI, your PA. I can draft customer replies, notices and price lists, write social posts, summarize sales or stock you paste in, and plan your day.",
+    chips: ["Write a WhatsApp promo", "Draft a price list notice", "Plan my day", "Summarize today's sales"],
+  },
+};
+const sibiyaState = { mode: "customer", history: { customer: [], staff: [] }, busy: false };
+const sibiyaEl = {
+  panel: document.getElementById("sibiya-panel"),
+  launch: document.getElementById("sibiya-launch"),
+  close: document.getElementById("sibiya-close"),
+  log: document.getElementById("sibiya-log"),
+  suggest: document.getElementById("sibiya-suggest"),
+  form: document.getElementById("sibiya-form"),
+  input: document.getElementById("sibiya-input"),
+  send: document.getElementById("sibiya-send"),
+};
+
+function sibiyaAdd(kind, text) {
+  const node = document.createElement("div");
+  node.className = "sibiya-msg " + kind;
+  node.textContent = text;
+  sibiyaEl.log.appendChild(node);
+  sibiyaEl.log.scrollTop = sibiyaEl.log.scrollHeight;
+  return node;
+}
+
+function sibiyaRender() {
+  const mode = sibiyaState.mode;
+  sibiyaEl.log.textContent = "";
+  sibiyaAdd("bot", SIBIYA[mode].greeting);
+  sibiyaState.history[mode].forEach((m) => sibiyaAdd(m.role === "user" ? "user" : "bot", m.content));
+  sibiyaEl.suggest.textContent = "";
+  if (sibiyaState.history[mode].length === 0) {
+    SIBIYA[mode].chips.forEach((label) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "sibiya-chip";
+      chip.textContent = label;
+      chip.addEventListener("click", () => sibiyaSend(label));
+      sibiyaEl.suggest.appendChild(chip);
+    });
+  }
+}
+
+async function sibiyaSend(text) {
+  const message = text.trim();
+  if (!message || sibiyaState.busy) return;
+  const mode = sibiyaState.mode;
+  const history = sibiyaState.history[mode];
+  history.push({ role: "user", content: message });
+  sibiyaEl.suggest.textContent = "";
+  sibiyaAdd("user", message);
+  sibiyaEl.input.value = "";
+  sibiyaState.busy = true;
+  sibiyaEl.send.disabled = true;
+  const pending = sibiyaAdd("bot", "Thinking...");
+  try {
+    const response = await fetch("/api/sibiya", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode, messages: history }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.reply) throw new Error(data.error || "Something went wrong.");
+    history.push({ role: "assistant", content: data.reply });
+    if (sibiyaState.mode === mode) pending.textContent = data.reply;
+  } catch (error) {
+    history.pop();
+    pending.className = "sibiya-msg error";
+    pending.textContent = error.message || "Sibiya AI is unavailable. Please chat on WhatsApp.";
+  } finally {
+    sibiyaState.busy = false;
+    sibiyaEl.send.disabled = false;
+  }
+}
+
+function sibiyaToggle(open) {
+  sibiyaEl.panel.classList.toggle("open", open);
+  sibiyaEl.launch.setAttribute("aria-expanded", String(open));
+  if (open) sibiyaEl.input.focus(); else sibiyaEl.launch.focus();
+}
+
+sibiyaEl.launch.addEventListener("click", () => sibiyaToggle(!sibiyaEl.panel.classList.contains("open")));
+sibiyaEl.close.addEventListener("click", () => sibiyaToggle(false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sibiyaEl.panel.classList.contains("open")) sibiyaToggle(false); });
+sibiyaEl.form.addEventListener("submit", (e) => { e.preventDefault(); sibiyaSend(sibiyaEl.input.value); });
+document.querySelectorAll("[data-mode]").forEach((button) => {
+  button.addEventListener("click", () => {
+    sibiyaState.mode = button.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    sibiyaRender();
+  });
+});
+sibiyaRender();
+
 document.querySelectorAll("[data-theme-choice]").forEach((button) => {
   button.addEventListener("click", () => {
     document.documentElement.dataset.theme = button.dataset.themeChoice;
