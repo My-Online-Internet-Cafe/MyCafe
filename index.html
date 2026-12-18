@@ -100,6 +100,10 @@ section.alt { background: var(--surface); }
 .process-step b { color: var(--theme-accent-text); font-size: .8rem; letter-spacing: .1em; }
 .process-step h3 { margin: 6px 0; font-size: 1.15rem; }
 .process-step p { margin-bottom: 0; color: var(--muted); font-size: .94rem; }
+.partner-strip { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 32px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--theme-white); }
+.partner-strip p { margin: 0; color: var(--muted); }
+.partner-strip strong { color: var(--theme-accent-text); }
+.partner-strip .btn { flex: 0 0 auto; }
 .contact { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 34px; border: 1px solid var(--theme-accent-border); border-radius: 16px; background: var(--theme-accent); color: var(--theme-accent-ink); }
 .contact h2 { margin-bottom: 6px; font-size: 1.8rem; }
 .contact p { margin-bottom: 0; opacity: .9; }
@@ -130,6 +134,7 @@ footer { padding: 50px 0 28px; border-top: 1px solid var(--line); background: va
   .tier .audience { min-height: 0; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 38px; }
   .footer-brand { grid-column: 1 / -1; }
+  .partner-strip { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 620px) {
   .wrap { width: min(100% - 28px, 1120px); }
@@ -209,6 +214,10 @@ footer { padding: 50px 0 28px; border-top: 1px solid var(--line); background: va
         <article class="process-step"><b>01 / BUILD</b><h3>Your website and menu</h3><p>A straightforward online place for customers to learn about your business and browse what you offer.</p></article>
         <article class="process-step"><b>02 / CONNECT</b><h3>WhatsApp and social visuals</h3><p>Connect customers to WhatsApp and get posters ready to share on your social pages.</p></article>
         <article class="process-step"><b>03 / SUPPORT</b><h3>Training and ongoing care</h3><p>Learn to change prices yourself or choose monthly help with menu updates, photos, and fixes.</p></article>
+      </div>
+      <div class="partner-strip">
+        <p><strong>My Cafe x Sibiya AI</strong><br>Practical AI tools and digital collaboration for businesses and creators.</p>
+        <a class="btn ghost" href="https://sibiya-ai.vercel.app" target="_blank" rel="noopener noreferrer">Visit Sibiya AI</a>
       </div>
     </div>
   </section>
@@ -338,6 +347,7 @@ footer { padding: 50px 0 28px; border-top: 1px solid var(--line); background: va
         <nav class="footer-links" aria-label="Social and contact links">
           <a href="https://wa.me/qr/FZLHEACFAODGC1">WhatsApp</a>
           <a href="https://github.com/Izzy-10">GitHub</a>
+          <a href="https://sibiya-ai.vercel.app" target="_blank" rel="noopener noreferrer">Sibiya AI</a>
           <a href="#company">Company details</a>
         </nav>
       </div>
