@@ -2,49 +2,36 @@
 
 > Websites, digital menus, and WhatsApp connections for small businesses. Built by a developer in Durban.
 
-A responsive one-page website for **My Online Internet Cafe**, built with plain HTML and CSS. The page presents small-business development packages and includes a six-color accent theme selector.
-The website also highlights the collaboration with [Sibiya AI](https://sibiya-ai.vercel.app).
+A responsive one-page website for **My Online Internet Cafe**, built with plain HTML and CSS. The page presents small-business development packages and add-on services, and includes a six-color accent theme selector. The website also highlights the collaboration with [Sibiya AI](https://sibiya-ai.vercel.app).
 
 ## Contact
 
-The separate `contact.html` page includes an enquiry form that prepares an email to `Ssibiya026m@ai.wethinkcode.co.za` in the visitor's default mail app. The visitor reviews and sends the email; the form does not submit data to a server.
+The separate `contact.html` page includes an enquiry form that prepares an email to `ssibiya026m@ai.wethinkcode.co.za` in the visitor's default mail app. The visitor reviews and sends the email; the form does not submit data to a server.
 
 ## Packages
 
 | Package | Price | Includes |
 |---|---|---|
-| Starter | R1,200 once-off | Business website, digital menu, WhatsApp connection; changes after launch are R150 each |
-| Best Value | R1,800 once-off + R300/month after the first free month | Website, menu, WhatsApp, one poster, price-editing training, and monthly care |
-| Full Hustler | R2,500 once-off | Everything in Best Value, 3 months of care included, two posters, Facebook cover, and menu item updates for 3 months |
+| Starter | R800 once-off | Business website, digital menu, WhatsApp connection; changes after launch are R100 each |
+| Best Value | R1,300 once-off + R200/month after the first free month | Website, menu, WhatsApp, one poster, price-editing training, and monthly care |
+| Full Hustler | R1,800 once-off | Everything in Best Value, 3 months of care included, two posters, Facebook cover, and menu item updates for 3 months |
 
-## Run it
+## Add-on services
 
-```bash
-git clone https://github.com/My-Online-Internet-Cafe/demo-repository.git
-cd demo-repository
-npm start
-```
+These work with any package. These are launch prices, starting from the amounts shown.
 
-Or open `index.html` directly in a browser.
-
-## What's inside
-
-| File | Purpose |
+| Service | From |
 |---|---|
-| `index.html` | Responsive service landing page and theme selector |
-| `contact.html` | Contact details and email-draft enquiry form |
-| `support.html` | Separate support options and Sibiya AI collaboration |
-| `site.css` | Shared responsive navigation styling |
-| `.github/workflows/auto-assign.yml` | Assigns new issues and PRs to `Izzy-10` |
-| `.github/workflows/proof-html.yml` | Checks the HTML on every push |
-| `.github/workflows/pages.yml` | Publishes the site to GitHub Pages |
-| `package.json` | Project information and local start command |
+| WhatsApp assistant | R1,500 setup + R200/month |
+| Online ordering page | R2,000 once-off |
+| Mini online store | R2,500 once-off |
+| Booking page | R900 once-off |
+| Google Business Profile setup | R300 once-off |
+| CV and job application help | R80 to R150 per person |
+| Poster packs | R150 per poster |
+| AI workshops | R199 launch price per ticket (free WhatsApp community available) |
 
 ## Author
 
-**Sizwe Sicelimilo Sibiya**, software development student at WeThinkCode_ Durban.
+**Sizwe Sicelimilo Sibiya**, Durban, South Africa.
 GitHub: [Izzy-10](https://github.com/Izzy-10) | Portfolio: [izzy-10.github.io](https://izzy-10.github.io)
-
-## License
-
-MIT
