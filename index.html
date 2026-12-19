@@ -475,5 +475,21 @@ menuToggle.addEventListener("click", () => {
   headerPanel.classList.toggle("is-open", !isExpanded);
 });
 </script>
+<script>
+// Put your WhatsApp number here: country code 27, no +, no spaces, no leading 0.
+// Example: 0821234567 becomes 27821234567
+const WA_NUMBER = "27660250896";
+
+if (!WA_NUMBER.includes("X")) {
+  document.querySelectorAll('a[href*="wa.me"]').forEach((a) => {
+    const card = a.closest(".tier");
+    const name = card ? card.querySelector("h3").textContent.trim() : "";
+    const text = name
+      ? `Hi, I'm interested in "${name}" from your website. My business name is: `
+      : "Hi, I found you on your website and have a question. My business name is: ";
+    a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  });
+}
+</script>
 </body>
 </html>
