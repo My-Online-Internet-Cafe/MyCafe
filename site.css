@@ -3,7 +3,18 @@
   flex-wrap: wrap;
 }
 .brand {
-  font-size: 1.12rem;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: 220px;
+  min-height: 66px;
+}
+.brand img {
+  display: block;
+  width: 100%;
+  max-height: 66px;
+  object-fit: contain;
+  object-position: left center;
 }
 .header-side {
   gap: 18px;
@@ -134,6 +145,24 @@
   .theme-picker-label {
     display: inline;
     margin-right: 4px;
+  }
+}
+@media (max-width: 620px) {
+  .header-inner {
+    min-height: 72px;
+    align-items: center;
+    flex-direction: row;
+    padding: 8px 0;
+  }
+  .brand {
+    width: min(190px, 62vw);
+    min-height: 54px;
+  }
+  .brand img {
+    max-height: 54px;
+  }
+  .menu-toggle {
+    margin-left: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {

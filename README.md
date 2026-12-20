@@ -3,6 +3,7 @@
 > Websites, digital menus, and WhatsApp connections for small businesses. Built by a developer in Durban.
 
 A responsive one-page website for **My Online Internet Cafe**, built with plain HTML and CSS. The page presents small-business development packages and add-on services, and includes a six-color accent theme selector. The website also highlights the collaboration with [Sibiya AI](https://sibiya-ai.vercel.app).
+The brand logo is available at `assets/my-online-internet-cafe-logo.svg` and is shared in the header across the site pages.
 
 ## Contact
 

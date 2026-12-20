@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-labelledby="title">
+  <title id="title">My Online Internet Cafe logo</title>
+  <g fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="66" cy="43" r="28" stroke-width="11"/>
+    <path d="M17 119c3-31 22-48 49-48s46 17 49 48" stroke-width="12"/>
+  </g>
+  <g>
+    <circle cx="151" cy="37" r="16" fill="#e52b36"/>
+    <path d="M126 32h12v10h-12z" fill="#e52b36"/>
+    <path d="M126 56h31a16 16 0 0 0 13 7h-44a7 7 0 0 1 0-14z" fill="#1261d8"/>
+    <rect x="126" y="77" width="47" height="9" rx="4.5" fill="#f3f4f6" stroke="#d7dbe2"/>
+    <rect x="126" y="94" width="47" height="9" rx="4.5" fill="#10b95b"/>
+    <rect x="126" y="111" width="34" height="9" rx="4.5" fill="#111111"/>
+    <rect x="126" y="128" width="47" height="9" rx="4.5" fill="#ffb81c"/>
+  </g>
+  <g fill="#111111" font-family="Arial, Helvetica, sans-serif" font-weight="800">
+    <text x="195" y="68" font-size="21">MY ONLINE</text>
+    <text x="195" y="98" font-size="25">INTERNET CAFE</text>
+    <path d="M195 111h196" stroke="#001489" stroke-width="4"/>
+  </g>
+</svg>
