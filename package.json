@@ -5,6 +5,7 @@
   "main": "index.html",
   "scripts": {
     "start": "npx serve .",
+    "build": "node scripts/build-config.mjs",
     "test": "echo \"No tests yet\" && exit 0"
   },
   "author": "Sizwe Sicelimilo Sibiya",

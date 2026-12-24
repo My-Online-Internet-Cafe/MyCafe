@@ -1,5 +1,6 @@
-// Paste your Firebase web config here (Firebase console > Project settings > Your apps > Web).
-// It lives in its own file so updating workspace.js never wipes it.
+// Firebase web config for the workspace.
+// On Vercel this file is generated from the project env vars by `npm run build`
+// (scripts/build-config.mjs). This fallback is used when those vars are missing.
 export const firebaseConfig = {
   apiKey: "PASTE",
   authDomain: "PASTE",

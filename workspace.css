@@ -44,8 +44,14 @@ label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .9re
 #hint { margin: 18px 0 0; }
 .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 20px; border: 2px solid var(--theme-accent-border); border-radius: 8px; background: var(--theme-accent); color: var(--theme-accent-ink); font: inherit; font-weight: 750; cursor: pointer; }
 .btn:hover { filter: brightness(.92); }
+.btn:disabled { opacity: .65; cursor: progress; }
 .btn.ghost { background: transparent; color: var(--theme-accent-text); }
 .btn.sm { min-height: 36px; padding: 6px 14px; font-size: .9rem; }
+.btn.google { width: 100%; gap: 10px; background: var(--theme-white); color: var(--theme-black); border-color: var(--line); }
+.btn.google:hover { filter: none; background: var(--surface); }
+.btn.google svg { width: 18px; height: 18px; flex: none; }
+.divider { display: flex; align-items: center; gap: 12px; margin: 18px 0 14px; color: var(--muted); font-size: .85rem; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .err { min-height: 26px; margin: 10px 0 0; color: var(--theme-red); font-weight: 650; }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 26px 0 0; border-bottom: 1px solid var(--line); }
 .tabs button { padding: 11px 16px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
