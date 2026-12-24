@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#001489">
+<title>Workspace | My Online Internet Cafe</title>
+<link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="My Online Internet Cafe home">
+      <img src="assets/my-online-internet-cafe-logo.svg" alt="My Online Internet Cafe">
+    </a>
+    <div class="ws-actions">
+      <div class="theme-picker" role="group" aria-label="Choose an accent color">
+        <button class="swatch" type="button" data-theme-choice="red" aria-label="Red theme" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme-choice="blue" aria-label="Blue theme" aria-pressed="true"></button>
+        <button class="swatch" type="button" data-theme-choice="white" aria-label="White theme" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme-choice="green" aria-label="Green theme" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme-choice="black" aria-label="Black theme" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-theme-choice="yellow" aria-label="Yellow theme" aria-pressed="false"></button>
+      </div>
+      <button class="btn ghost sm" id="out" type="button" hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap panel narrow" id="login">
+    <p class="eyebrow">Private area</p>
+    <h1>Sign in to your workspace</h1>
+    <p class="lead">Your projects, files, tools and confidential notes in one place.</p>
+    <form id="loginForm">
+      <input id="email" type="email" placeholder="Email" autocomplete="username" required>
+      <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="wrap panel" id="app" hidden>
+    <p class="eyebrow">Your workspace</p>
+    <h1>Welcome back, Sizwe.</h1>
+    <p class="lead">Keep your projects, files, tools and private notes together.</p>
+    <div class="row"><button class="btn ghost sm" id="export" type="button">Export backup</button></div>
+    <nav class="tabs" id="tabs" aria-label="Workspace sections"></nav>
+    <p id="hint" hidden><a class="btn ghost sm" href="https://github.com/Izzy-10" target="_blank" rel="noopener noreferrer">Open github.com/Izzy-10</a></p>
+    <ul id="list"></ul>
+    <form class="add" id="addForm">
+      <h2 id="addHeading">Add an item</h2>
+      <input id="fTitle" required>
+      <select id="fStatus" aria-label="Status" hidden></select>
+      <input id="fAmount" placeholder="Amount (for example R200/month)" hidden>
+      <label id="fDateWrap" hidden><span id="fDateLabel"></span><input id="fDate" type="date"></label>
+      <input id="fUrl" type="url">
+      <textarea id="fNote"></textarea>
+      <div class="row"><button class="btn" id="saveBtn" type="submit">Save item</button><button class="btn ghost" id="cancelEdit" type="button" hidden>Cancel</button></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 MY ONLINE INTERNET CAFE (PTY) LTD. Private workspace.</p>
+    <p>Made by <a href="https://izzy-10.github.io">Izzy</a></p>
+  </div>
+</footer>
+
+<script type="module" src="workspace.js"></script>
+</body>
+</html>
