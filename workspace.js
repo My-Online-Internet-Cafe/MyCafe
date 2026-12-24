@@ -33,8 +33,6 @@ const TABS = {
 };
 let uid = null, tab = "projects", unsub = null, idle, editingId = null;
 
-$("tabs").innerHTML = Object.entries(TABS).map(([k, v]) => `<button type="button" data-t="${k}">${v.label}</button>`).join("");
-$("tabs").addEventListener("click", (e) => { if (e.target.dataset.t) show(e.target.dataset.t); });
 
 $("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -55,9 +53,30 @@ onAuthStateChanged(auth, (user) => {
   $("out").hidden = !user;
   $("password").value = "";
   if (unsub) { unsub(); unsub = null; }
-  if (user) show(tab);
+  stopStats(); if (user) { startStats(); show(tab); }
   bump();
 });
+
+let counts = {}, follow = 0, statUnsubs = [];
+function startStats() {
+  stopStats();
+  const hr = new Date().getHours();
+  $("greeting").textContent = (hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening") + ", Sizwe.";
+  $("today").textContent = new Date().toLocaleDateString("en-ZA", { weekday: "long", day: "numeric", month: "long" });
+  Object.keys(TABS).forEach((t) => {
+    statUnsubs.push(onSnapshot(collection(db, "workspace", uid, t), (snap) => {
+      counts[t] = snap.size;
+      if (t === "clients") follow = snap.docs.filter((d) => { const x = d.data(); return x.date && x.status !== "Paid" && Math.ceil((new Date(x.date) - new Date()) / 864e5) <= 7; }).length;
+      drawStats();
+    }, () => {}));
+  });
+}
+function stopStats() { statUnsubs.forEach((u) => u()); statUnsubs = []; counts = {}; follow = 0; }
+function drawStats() {
+  $("stats").innerHTML = Object.entries(TABS).map(([k, v]) => `<button type="button" class="stat${k === tab ? " on" : ""}" data-t="${k}"><b>${counts[k] ?? 0}</b><span>${v.label}</span></button>`).join("");
+  $("summary").textContent = follow ? `${follow} client${follow === 1 ? " needs" : "s need"} a follow-up this week.` : "Nothing urgent. Your projects, clients, files and notes are below.";
+}
+$("stats").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) show(b.dataset.t); });
 
 function resetForm() {
   editingId = null;
@@ -68,9 +87,8 @@ function resetForm() {
 }
 
 function show(t) {
-  tab = t;
+  tab = t; drawStats();
   const c = TABS[t];
-  document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === t));
   $("fTitle").placeholder = c.ph[0]; $("fUrl").placeholder = c.ph[1]; $("fNote").placeholder = c.ph[2];
   $("fStatus").hidden = !c.status;
   if (c.status) $("fStatus").innerHTML = c.status.map((s) => `<option>${s}</option>`).join("");
@@ -92,8 +110,8 @@ function render(docs) {
   docs.forEach((d) => {
     const x = d.data(), li = document.createElement("li");
     const head = document.createElement("div");
-    const s = document.createElement("strong"); s.textContent = x.title; head.append(s);
-    const bits = [x.status, x.amount].filter(Boolean);
+    const s = document.createElement("strong"); s.textContent = x.title; head.append(s); if (x.status) { const ch = document.createElement("span"); ch.className = "chip s-" + x.status.toLowerCase().replace(/\s+/g, "-"); ch.textContent = x.status; head.append(" ", ch); }
+    const bits = [x.amount].filter(Boolean);
     if (c.date && x.date) bits.push(c.date + " " + new Date(x.date).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" }));
     if (bits.length) { head.append(document.createElement("br")); const m = document.createElement("span"); m.className = "meta"; m.textContent = bits.join(", "); head.append(m); }
     if (c.date && x.date && x.status !== "Paid") {
@@ -126,7 +144,7 @@ function render(docs) {
     const del = document.createElement("button"); del.type = "button"; del.className = "btn ghost sm"; del.textContent = "Delete";
     del.onclick = () => { if (confirm("Delete this item?")) deleteDoc(doc(db, "workspace", uid, tab, d.id)); };
     side.append(ed, del);
-    li.append(head, side);
+    const av = document.createElement("div"); av.className = "avatar"; av.textContent = (x.title || "?").trim().charAt(0).toUpperCase(); li.append(av, head, side);
     if (x.note) { n.className = "note" + (tab === "vault" ? " secret" : ""); n.textContent = x.note; li.append(n); }
     list.append(li);
   });

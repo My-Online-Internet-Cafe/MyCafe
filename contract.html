@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website Services Agreement | My Online Internet Cafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="contract.css">
+</head>
+<body>
+<header class="bar noprint">
+  <a href="index.html" aria-label="My Online Internet Cafe home"><img src="assets/my-online-internet-cafe-logo.svg" alt="My Online Internet Cafe"></a>
+  <a class="back" href="index.html">Back to site</a>
+</header>
+
+<main class="sheet" id="sheet">
+  <div class="head">
+    <img class="logo" src="assets/my-online-internet-cafe-logo.svg" alt="My Online Internet Cafe">
+    <p class="ref">Reference <b id="ref"></b><br>Date <span id="today"></span></p>
+  </div>
+  <h1>Website Services Agreement</h1>
+
+  <h2>1. Parties</h2>
+  <p>This agreement is between <b>MY ONLINE INTERNET CAFE (PTY) LTD</b>, registration number 2024/786604/07, Durban, South Africa, represented by Sizwe Sicelimilo Sibiya (the Provider), and the client named below (the Client).</p>
+  <div class="grid">
+    <label>Client name or business<input id="cName" autocomplete="organization"></label>
+    <label>Contact person<input id="cPerson" autocomplete="name"></label>
+    <label>Email<input id="cEmail" type="email" autocomplete="email"></label>
+    <label>Phone or WhatsApp<input id="cPhone" type="tel" autocomplete="tel"></label>
+    <label>ID or registration number (optional)<input id="cId"></label>
+    <label>Address (optional)<input id="cAddr" autocomplete="street-address"></label>
+  </div>
+
+  <h2>2. Services</h2>
+  <label>Package<select id="pkg"></select></label>
+  <div class="box" id="scope" contenteditable="true" role="textbox" aria-label="What is included"></div>
+  <label>Extra requirements (optional)</label>
+  <div class="box" id="extra" contenteditable="true" role="textbox" aria-label="Extra requirements" data-ph="Anything else agreed, such as pages, products or posters."></div>
+
+  <h2>3. Fees and payment</h2>
+  <div class="grid three">
+    <label>Once-off fee (R)<input id="fPrice" type="number" min="0" inputmode="numeric"></label>
+    <label>Deposit before work starts (R)<input id="fDeposit" type="number" min="0" inputmode="numeric"></label>
+    <label>Monthly care (R, if any)<input id="fMonthly" type="number" min="0" inputmode="numeric"></label>
+  </div>
+  <p id="feeText"></p>
+
+  <h2>4. Timeline</h2>
+  <div class="grid">
+    <label>Start date<input id="fStart" type="date"></label>
+    <label>Delivery within (working days)<input id="fDays" type="number" min="1" value="7" inputmode="numeric"></label>
+  </div>
+  <p>The Provider will deliver within the stated working days after receiving the deposit and all content it needs, such as text, photos, logo and prices. Delays in receiving content move the delivery date.</p>
+
+  <h2>5. Client responsibilities</h2>
+  <p>The Client will supply accurate content, confirms it has the right to use that content, and will review the work and give feedback promptly.</p>
+
+  <h2>6. Changes and extra work</h2>
+  <p>The fee covers the services listed in section 2. Additional or future requests are quoted separately unless they are included in monthly care.</p>
+
+  <h2>7. Ownership</h2>
+  <p>On full payment the Client may use the delivered website, menu and designs for its business. The Provider may show the finished work in its portfolio unless the Client objects in writing.</p>
+
+  <h2>8. Privacy</h2>
+  <p>Each party will use the other's personal information only to deliver this agreement, in line with the Protection of Personal Information Act. It will not be sold or shared for unrelated marketing.</p>
+
+  <h2>9. Cancellation</h2>
+  <p>Either party may cancel by written notice, which includes email and WhatsApp. The Client pays for work already done, and the deposit is not refundable once work has started. Monthly care can be stopped with one month's notice.</p>
+
+  <h2>10. Liability</h2>
+  <p>The Provider is not liable for indirect losses and does not guarantee search rankings or sales. Liability is limited to the fees the Client has paid under this agreement.</p>
+
+  <h2>11. General</h2>
+  <p>This is the whole agreement between the parties and changes must be in writing. South African law applies. The parties agree that this agreement may be signed electronically and that a PDF copy is a valid record.</p>
+
+  <h2>Signatures</h2>
+  <div class="sigs">
+    <div class="sigcol">
+      <p class="who">Provider</p>
+      <div class="provider">Sizwe Sicelimilo Sibiya</div>
+      <p class="line">Sizwe Sicelimilo Sibiya, for My Online Internet Cafe (Pty) Ltd</p>
+      <p class="line">Date: <span id="provDate"></span></p>
+    </div>
+    <div class="sigcol">
+      <p class="who">Client</p>
+      <canvas id="pad" aria-label="Client signature box. Draw your signature here."></canvas>
+      <img id="sigImg" alt="Client signature">
+      <div class="noprint"><button type="button" class="link" id="clear">Clear signature</button></div>
+      <label>Client full name<input id="sName" autocomplete="name"></label>
+      <p class="line">Signed electronically: <span id="signedAt">not yet signed</span></p>
+    </div>
+  </div>
+
+  <label class="agree noprint"><input type="checkbox" id="agree"> I have read this agreement, I agree to it, and I sign it electronically.</label>
+
+  <div class="actions noprint">
+    <p id="msg" role="alert"></p>
+    <button type="button" class="btn" id="save">Sign and save as PDF</button>
+    <button type="button" class="btn ghost" id="restart">Start over</button>
+    <p class="hint">In the print window, choose Save as PDF as the destination.</p>
+  </div>
+</main>
+
+<script src="contract.js"></script>
+</body>
+</html>
