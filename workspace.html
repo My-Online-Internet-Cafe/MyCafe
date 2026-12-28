@@ -61,7 +61,9 @@
       <select id="fStatus" aria-label="Status" hidden></select>
       <input id="fAmount" placeholder="Amount (for example R200/month)" hidden>
       <label id="fDateWrap" hidden><span id="fDateLabel"></span><input id="fDate" type="date"></label>
+      <label id="fFileWrap" hidden>File (PDF, image or document, up to 650 KB). When editing, leave empty to keep the current file.<input id="fFile" type="file"></label>
       <input id="fUrl" type="url">
+      <input id="fSecret" type="password" placeholder="Secret value (account number, PIN, key)" autocomplete="off" hidden>
       <textarea id="fNote"></textarea>
       <div class="row"><button class="btn" id="saveBtn" type="submit">Save item</button><button class="btn ghost" id="cancelEdit" type="button" hidden>Cancel</button></div>
     </form>

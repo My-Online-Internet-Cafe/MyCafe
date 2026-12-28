@@ -25,11 +25,11 @@ const $ = (id) => document.getElementById(id);
 
 const TABS = {
   projects: { label: "Projects", ph: ["Project name", "Link (repo or site)", "Status or next step"], status: ["To do", "Doing", "Done"] },
-  clients:  { label: "Clients", ph: ["Client name", "Link or WhatsApp (optional)", "Package and what they need"], status: ["Unpaid", "Paid"], date: "Care ends", amount: true },
+  clients:  { label: "Clients", ph: ["Client name", "Link or WhatsApp (optional)", "Package and what they need"], status: ["Unpaid", "Paid"], date: "Care ends", amount: "Amount (for example R200/month)" },
   github:   { label: "GitHub", ph: ["Repo name", "https://github.com/Izzy-10/...", "What it is"] },
-  files:    { label: "Files", ph: ["File name", "Link (Drive or GitHub)", "What it is"] },
-  tools:    { label: "Tools", ph: ["Tool name", "Link", "What you use it for"] },
-  vault:    { label: "Vault", ph: ["Title", "Link (optional)", "Confidential note. Don't paste passwords here."] }
+  files:    { label: "Files", ph: ["File name", "Or paste a link (Drive or GitHub)", "What it is"], file: true },
+  tools:    { label: "Tools", ph: ["Tool name", "Website or login link", "What you use it for"], amount: "Cost (for example R99/month)", date: "Renews on", verb: "renews" },
+  vault:    { label: "Vault", ph: ["Title (for example FNB business account)", "", "Details (account holder, branch, who to call)"], nolink: true, secret: true, status: ["Bank", "ID", "Login", "Document", "Other"] }
 };
 let uid = null, tab = "projects", unsub = null, idle, editingId = null;
 
@@ -94,7 +94,8 @@ function show(t) {
   if (c.status) $("fStatus").innerHTML = c.status.map((s) => `<option>${s}</option>`).join("");
   $("fDateWrap").hidden = !c.date;
   if (c.date) $("fDateLabel").textContent = c.date;
-  $("fAmount").hidden = !c.amount;
+  $("fAmount").hidden = !c.amount; if (c.amount) $("fAmount").placeholder = c.amount;
+  $("fUrl").hidden = !!c.nolink; $("fSecret").hidden = !c.secret; $("fFileWrap").hidden = !c.file;
   $("hint").hidden = t !== "github";
   resetForm();
   if (unsub) unsub();
@@ -112,15 +113,26 @@ function render(docs) {
     const head = document.createElement("div");
     const s = document.createElement("strong"); s.textContent = x.title; head.append(s); if (x.status) { const ch = document.createElement("span"); ch.className = "chip s-" + x.status.toLowerCase().replace(/\s+/g, "-"); ch.textContent = x.status; head.append(" ", ch); }
     const bits = [x.amount].filter(Boolean);
+    if (x.fileName) bits.push(x.fileName + " (" + Math.max(1, Math.round((x.fileSize || 0) / 1024)) + " KB)");
     if (c.date && x.date) bits.push(c.date + " " + new Date(x.date).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" }));
     if (bits.length) { head.append(document.createElement("br")); const m = document.createElement("span"); m.className = "meta"; m.textContent = bits.join(", "); head.append(m); }
     if (c.date && x.date && x.status !== "Paid") {
       const days = Math.ceil((new Date(x.date) - new Date()) / 864e5);
-      if (days <= 7) { const w = document.createElement("span"); w.className = "due"; w.textContent = days < 0 ? " (ended, follow up)" : ` (ends in ${days} day${days === 1 ? "" : "s"})`; head.append(w); }
+      if (days <= 7) { const w = document.createElement("span"); w.className = "due"; w.textContent = days < 0 ? (c.verb ? " (renewal date passed)" : " (ended, follow up)") : ` (${c.verb || "ends"} in ${days} day${days === 1 ? "" : "s"})`; head.append(w); }
     }
     if (/^https?:\/\//i.test(x.url || "")) {
       head.append(document.createElement("br"));
       const a = document.createElement("a"); a.href = x.url; a.textContent = x.url; a.target = "_blank"; a.rel = "noopener noreferrer"; head.append(a);
+    }
+    if (x.secret) {
+      const row = document.createElement("div"); row.className = "secretrow";
+      const code = document.createElement("code"); code.textContent = "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022";
+      const hide = code.textContent;
+      const sh2 = document.createElement("button"); sh2.type = "button"; sh2.className = "btn ghost sm"; sh2.textContent = "Show";
+      sh2.onclick = () => { const hidden = code.textContent === hide; code.textContent = hidden ? x.secret : hide; sh2.textContent = hidden ? "Hide" : "Show"; };
+      const cp = document.createElement("button"); cp.type = "button"; cp.className = "btn ghost sm"; cp.textContent = "Copy";
+      cp.onclick = async () => { try { await navigator.clipboard.writeText(x.secret); cp.textContent = "Copied"; setTimeout(() => { cp.textContent = "Copy"; }, 1500); } catch { cp.textContent = "Copy failed"; } };
+      row.append(code, sh2, cp); head.append(row);
     }
     const n = document.createElement("div");
     const side = document.createElement("div");
@@ -137,17 +149,46 @@ function render(docs) {
       if (c.status && x.status) $("fStatus").value = x.status;
       if (c.date) $("fDate").value = x.date || "";
       if (c.amount) $("fAmount").value = x.amount || "";
+      if (c.secret) $("fSecret").value = x.secret || "";
       $("saveBtn").textContent = "Save changes"; $("cancelEdit").hidden = false;
       $("addHeading").textContent = "Edit item";
       $("addForm").scrollIntoView({ behavior: "smooth" });
     };
     const del = document.createElement("button"); del.type = "button"; del.className = "btn ghost sm"; del.textContent = "Delete";
     del.onclick = () => { if (confirm("Delete this item?")) deleteDoc(doc(db, "workspace", uid, tab, d.id)); };
+    if (x.fileData) {
+      const dl = document.createElement("button"); dl.type = "button"; dl.className = "btn ghost sm"; dl.textContent = "Download";
+      dl.onclick = async () => { const b = await (await fetch(x.fileData)).blob(); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = x.fileName || x.title; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+      side.append(dl);
+    }
     side.append(ed, del);
     const av = document.createElement("div"); av.className = "avatar"; av.textContent = (x.title || "?").trim().charAt(0).toUpperCase(); li.append(av, head, side);
     if (x.note) { n.className = "note" + (tab === "vault" ? " secret" : ""); n.textContent = x.note; li.append(n); }
     list.append(li);
   });
+}
+
+// Files are saved inside the database, so they have a size limit (a Firestore document holds about 1 MB).
+const MAX_FILE = 650 * 1024;
+function shrinkImage(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      c.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not read that image."))), "image/jpeg", 0.8);
+    };
+    img.onerror = () => reject(new Error("Could not read that image."));
+    img.src = URL.createObjectURL(file);
+  });
+}
+async function readFile(file) {
+  const blob = file.type.startsWith("image/") && file.size > 250 * 1024 ? await shrinkImage(file) : file;
+  if (blob.size > MAX_FILE) throw new Error("That file is over 650 KB, which is the most that can be saved here. Make it smaller, or paste a Google Drive link instead.");
+  const fileData = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
+  return { fileName: file.name, fileType: blob.type || file.type, fileSize: blob.size, fileData };
 }
 
 $("cancelEdit").addEventListener("click", resetForm);
@@ -159,6 +200,9 @@ $("addForm").addEventListener("submit", async (e) => {
   if (c.status) data.status = $("fStatus").value;
   if (c.date) data.date = $("fDate").value;
   if (c.amount) data.amount = $("fAmount").value.trim();
+  if (c.secret) data.secret = $("fSecret").value;
+  const f = c.file && $("fFile").files[0];
+  if (f) { try { Object.assign(data, await readFile(f)); } catch (err) { alert(err.message); return; } }
   if (editingId) await updateDoc(doc(db, "workspace", uid, tab, editingId), data);
   else await addDoc(collection(db, "workspace", uid, tab), { ...data, createdAt: serverTimestamp() });
   resetForm();

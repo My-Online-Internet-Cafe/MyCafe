@@ -102,3 +102,7 @@ footer { padding: 28px 0; border-top: 1px solid var(--line); background: var(--s
   li > div:nth-child(3) { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.secretrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+code { padding: 2px 8px; border-radius: 6px; background: var(--surface); font: .95rem ui-monospace, Consolas, monospace; word-break: break-all; }
+input[type="file"] { padding: 10px; background: #fff; margin-top: 6px; }
